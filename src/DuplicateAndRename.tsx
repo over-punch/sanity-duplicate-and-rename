@@ -286,19 +286,21 @@ const DuplicateAndRename: React.FC<DuplicateAndRenameProps> = ({
             </Stack>
             
             <Flex gap={3}>
-              <Checkbox
-                checked={removeReferences}
-                onChange={(event) => setRemoveReferences(event.currentTarget.checked)}
-              >
-                Remove references
-              </Checkbox>
+              <Flex as="label" align="center" gap={2}>
+                <Checkbox
+                  checked={removeReferences}
+                  onChange={(event) => setRemoveReferences(event.currentTarget.checked)}
+                />
+                <Text size={1}>Remove references</Text>
+              </Flex>
               
-              <Checkbox
-                checked={updateSlugs}
-                onChange={(event) => setUpdateSlugs(event.currentTarget.checked)}
-              >
-                Update slugs
-              </Checkbox>
+              <Flex as="label" align="center" gap={2}>
+                <Checkbox
+                  checked={updateSlugs}
+                  onChange={(event) => setUpdateSlugs(event.currentTarget.checked)}
+                />
+                <Text size={1}>Update slugs</Text>
+              </Flex>
             </Flex>
           </Stack>
         </Card>
@@ -307,12 +309,13 @@ const DuplicateAndRename: React.FC<DuplicateAndRenameProps> = ({
         <Stack space={3}>
           <Text weight="semibold">Search Configuration</Text>
           
-          <Checkbox
-            checked={useCustomQuery}
-            onChange={(event) => setUseCustomQuery(event.currentTarget.checked)}
-          >
-            Use custom GROQ query
-          </Checkbox>
+          <Flex as="label" align="center" gap={2}>
+            <Checkbox
+              checked={useCustomQuery}
+              onChange={(event) => setUseCustomQuery(event.currentTarget.checked)}
+            />
+            <Text size={1}>Use custom GROQ query</Text>
+          </Flex>
           
           {useCustomQuery ? (
             <TextArea
@@ -429,9 +432,10 @@ const DuplicateAndRename: React.FC<DuplicateAndRenameProps> = ({
           <Stack space={2}>
             <Text weight="semibold" size={1}>Settings</Text>
             <Flex gap={3} align="center">
-              <Checkbox checked={dryRun} readOnly>
-                Dry run mode: {dryRun ? 'ON' : 'OFF'}
-              </Checkbox>
+              <Flex align="center" gap={2}>
+                <Checkbox checked={dryRun} readOnly />
+                <Text size={1}>Dry run mode: {dryRun ? 'ON' : 'OFF'}</Text>
+              </Flex>
               <Text size={1} muted>Batch size: {batchSize}</Text>
               <Text size={1} muted>Max documents: {maxDocuments}</Text>
             </Flex>

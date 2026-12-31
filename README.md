@@ -3,8 +3,8 @@
 A bulk **document-duplication** component for **Sanity Studio** that scans documents by type, search, or custom GROQ, lets you pick which ones to clone, and creates renamed copies in one pass — with templated naming, optional reference stripping, automatic slug bumping, batch processing, and a dry-run preview.
 
 [![npm](https://img.shields.io/npm/v/@overpunch/sanity-duplicate-and-rename.svg)](https://www.npmjs.com/package/@overpunch/sanity-duplicate-and-rename)
-![Sanity Studio v3–v6](https://img.shields.io/badge/Sanity%20Studio-v3%20%E2%80%93%20v6-f03e2f.svg)
-![React](https://img.shields.io/badge/React-18%20%7C%2019-61dafb.svg)
+![Sanity Studio v6–v7](https://img.shields.io/badge/Sanity%20Studio-v6%20%E2%80%93%20v7-f03e2f.svg)
+![React](https://img.shields.io/badge/React-19-61dafb.svg)
 ![license](https://img.shields.io/badge/license-MIT-blue.svg)
 
 > **Heads up — this tool writes new documents to your dataset.** Each run can
@@ -61,10 +61,10 @@ npm install @overpunch/sanity-duplicate-and-rename
 Peer dependencies (you almost certainly already have these in a Studio):
 
 ```bash
-npm install sanity @sanity/ui @sanity/icons react
+npm install sanity react react-dom
 ```
 
-**One build covers Sanity Studio v3 through v6** — see
+**Supports Sanity Studio v6.27 or later, including v7** — see
 [Compatibility](#compatibility) for the exact ranges and how that is achieved.
 
 ---
@@ -161,22 +161,20 @@ field you list under "Fields to update" (default `title,name`):
 
 ## Compatibility
 
-**One build supports Sanity Studio v3, v4, v5 and v6.**
+**One build supports Sanity Studio v6.27 or later, including v7.** It needs Node.js
+22.12 or later.
 
 | Peer dependency | Declared range | Meaning |
 |---|---|---|
-| `sanity` | `>=3 <7` | Studio v3 through v6 |
-| `@sanity/ui` | `>=2 <5` | v2, v3, v4 — `<5` is **not** a mistake |
-| `@sanity/icons` | `>=2 <6` | v2 through v5 |
-| `react` | `^18.0.0 \|\| ^19.0.0` | React 18 or 19 |
+| `sanity` | `^6.27.0 \|\| ^7.0.0` | Studio v6.27 or later, and v7 |
+| `react`, `react-dom` | `^19.2.2` | React 19.2.2 or later |
 
-> **`@sanity/ui` is capped below v5 on purpose.** Studio v6 ships **`@sanity/ui` v4**,
-> not v5, so `>=2 <5` is the correct range for a v6 Studio. It reads like a bug at a
-> glance; it isn't.
+`@sanity/ui` (`^4.4.16`) and `@sanity/icons` (`^5.4.1`) are regular dependencies, not
+peers. They are the majors Studio v6 and v7 ship, so npm shares the Studio's own copies.
 
-### How one build spans four Studio majors
+### Why the compat layer
 
-Two upstream breaking changes make naive imports fail across these majors:
+Two upstream breaking changes make naive root imports fail:
 
 - **`@sanity/ui` v4** moved `Tooltip`, `Menu`, `MenuButton`, `MenuItem`, `Code`,
   `Popover`, `Autocomplete`, `Toast` and `useToast` out of the package root and into
@@ -208,19 +206,19 @@ component and icon routes through
 [`@overpunch/sanity-ui-compat`](https://www.npmjs.com/package/@overpunch/sanity-ui-compat),
 which resolves the *installed* namespace at runtime and picks the right root-or-subpath
 location per major. That indirection — not a version-matrix build — is what makes a
-single artifact work on v3 through v6.
+single artifact work across `@sanity/ui` and `@sanity/icons` majors.
 
 `sanity-ui-compat` is a regular `dependencies` entry and is **bundled into this
-package's `dist`**, so there is nothing extra for you to install. (The
-`npm install sanity @sanity/ui @sanity/icons react` line above covers the *Studio's* own
-peers — this package does not import from those two directly.)
+package's `dist`**, which reads the `@sanity/ui` and `@sanity/icons` namespaces at
+runtime. Both are dependencies of this package, so there is nothing extra for you to
+install.
 
 ### Verification status
 
-v3–v6 support rests on the declared peer ranges, green builds, and use in **three
-in-house Liiift Studio Studios**. It has **not** been exercised broadly in a running
-Sanity 6 Studio beyond those. Treat v6 as supported-and-believed-good rather than
-extensively field-tested, and please file an issue if you hit a gap.
+Studio v6.27+ and v7 support rests on the declared peer ranges, green builds, and the
+component working in fresh Sanity 6.27.0 and 7.1.0 Studios. Earlier releases (Studio
+v3–v6) were used in **three in-house Liiift Studio Studios**. Please file an issue if
+you hit a gap.
 
 ### TypeScript
 
@@ -245,7 +243,7 @@ published component with no build error.
 ## Part of the Liiift Sanity Tools suite
 
 This is one of a family of Sanity Studio utilities by [Liiift Studio](https://overpunch.ca),
-all sharing the same v3–v6 compat approach:
+all sharing the same compat approach:
 
 | Package | Does |
 |---|---|
